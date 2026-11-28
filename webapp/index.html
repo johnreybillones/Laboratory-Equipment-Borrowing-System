@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Equipment Desk</title>
+
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#inventory" aria-label="Equipment Desk, inventory"
+          ><span class="brand-mark" aria-hidden="true"
+            ><svg viewBox="0 0 24 24">
+              <path d="M3.5 5.5v6.8l8.2 8.2 8.8-8.8-8.2-8.2H5.5a2 2 0 0 0-2 2Z" />
+              <circle cx="8" cy="8" r="1.2" /></svg></span
+          ><span><strong>Equipment Desk</strong><small>Computer lab lending</small></span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#inventory">Inventory</a><a href="#borrow">Borrow Equipment</a
+          ><a href="#transactions">Transactions and Returns</a>
+        </nav>
+      </div>
+    </header>
+    <main class="main">
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div id="problem" class="problem" role="alert" hidden></div>
+      <section id="inventory" data-view>
+        <div class="page-heading">
+          <div>
+            <h1>Inventory</h1>
+            <p id="inventory-summary">Current equipment available to lend.</p>
+          </div>
+          <a class="button button-accent" href="#borrow"
+            >Record a loan <span aria-hidden="true">→</span></a
+          >
+        </div>
+        <div class="inventory-layout">
+          <div class="table-frame">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Equipment ID</th>
+                    <th scope="col">Equipment</th>
+                    <th scope="col" class="number">Available</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-rows"></tbody>
+              </table>
+            </div>
+          </div>
+          <aside class="side-panel stock-panel">
+            <h2><span id="stock-card-name">Keyboard</span> availability</h2>
+            <p class="eyebrow" id="stock-card-id">EQ001</p>
+            <svg class="keyboard-art" viewBox="0 0 300 100" aria-hidden="true">
+              <path
+                d="M20 19h260a8 8 0 0 1 8 8v49a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8V27a8 8 0 0 1 8-8Z M12 68h276 M26 77h10 M264 77h10"
+              />
+              <path
+                d="M24 30h12v7H24z M42 30h12v7H42z M60 30h12v7H60z M78 30h12v7H78z M96 30h12v7H96z M114 30h12v7h-12z M132 30h12v7h-12z M150 30h12v7h-12z M168 30h12v7h-12z M186 30h12v7h-12z M204 30h12v7h-12z M222 30h12v7h-12z M240 30h12v7h-12z M258 30h12v7h-12z M24 42h12v7H24z M42 42h12v7H42z M60 42h12v7H60z M78 42h12v7H78z M96 42h12v7H96z M114 42h12v7h-12z M132 42h12v7h-12z M150 42h12v7h-12z M168 42h12v7h-12z M186 42h12v7h-12z M204 42h12v7h-12z M222 42h12v7h-12z M240 42h12v7h-12z M258 42h12v7h-12z M24 54h24v7H24z M54 54h24v7H54z M84 54h130v7H84z M220 54h24v7h-24z M250 54h20v7h-20z"
+              />
+            </svg>
+            <div class="stat-row">
+              <span>Available to lend</span><strong id="stock-card-count">—</strong>
+            </div>
+            <div class="stat-row"><span>On loan</span><strong id="stock-card-loaned">—</strong></div>
+          </aside>
+        </div>
+      </section>
+      <section id="borrow" data-view hidden>
+        <div class="page-heading">
+          <div>
+            <h1>Borrow Equipment</h1>
+            <p>Record one equipment type per loan.</p>
+          </div>
+        </div>
+        <div class="borrow-layout">
+          <form id="borrow-form" class="form-panel" novalidate>
+            <h2>Borrower</h2>
+            <div class="field">
+              <label for="studentName">Student name</label
+              ><input
+                id="studentName"
+                name="studentName"
+                autocomplete="name"
+                aria-describedby="studentName-error"
+              /><span class="field-error" id="studentName-error"></span>
+            </div>
+            <div class="field">
+              <label for="studentId">Student ID</label
+              ><input id="studentId" name="studentId" aria-describedby="studentId-error" /><span
+                class="field-error"
+                id="studentId-error"
+              ></span>
+            </div>
+            <h2>Equipment</h2>
+            <div class="field">
+              <label for="equipmentId">Equipment</label
+              ><select id="equipmentId" name="equipmentId" aria-describedby="equipmentId-error">
+                <option value="">Select equipment</option></select
+              ><span class="field-error" id="equipmentId-error"></span>
+            </div>
+            <div class="field">
+              <div class="label-row">
+                <label for="quantity">Quantity</label
+                ><span id="available-stock" class="stock-hint"></span>
+              </div>
+              <input
+                id="quantity"
+                name="quantity"
+                type="number"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                aria-describedby="available-stock quantity-error"
+              /><span class="field-error" id="quantity-error"></span>
+            </div>
+            <div class="form-actions">
+              <button class="button button-dark" id="borrow-submit" type="submit">Record loan</button>
+            </div>
+          </form>
+          <aside class="side-panel preview-panel">
+            <h2>Loan preview</h2>
+            <p>Review the borrower and equipment before recording a loan.</p>
+            <div id="loan-preview" class="preview-content">Select equipment to see available stock.</div>
+          </aside>
+        </div>
+      </section>
+      <section id="transactions" data-view hidden>
+        <div class="page-heading">
+          <div>
+            <h1>Transactions and Returns</h1>
+            <p id="transactions-summary">Review recorded loans and return equipment.</p>
+          </div>
+        </div>
+        <div class="transactions-layout">
+          <div class="table-frame">
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Borrower</th>
+                    <th scope="col">Student ID</th>
+                    <th scope="col">Equipment</th>
+                    <th scope="col" class="number">Qty</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="transaction-rows"></tbody>
+              </table>
+            </div>
+            <div id="transaction-empty" class="empty-state">
+              <span class="empty-icon" aria-hidden="true">▤</span>
+              <div>
+                <h2>No transactions yet</h2>
+                <p>Record a loan to start the transaction history.</p>
+                <a class="button button-accent" href="#borrow"
+                  >Record a loan <span aria-hidden="true">→</span></a
+                >
+              </div>
+            </div>
+          </div>
+          <aside class="side-panel return-panel">
+            <div id="return-instructions">
+              <h2>Returning equipment</h2>
+              <p>Select Return on a Borrowed row to put the full quantity back into stock.</p>
+            </div>
+            <div id="return-review" hidden>
+              <h2 id="return-heading">Confirm return</h2>
+              <div id="return-detail"></div>
+              <div class="return-actions">
+                <button class="button button-outline" id="return-cancel" type="button">Cancel</button
+                ><button class="button button-dark" id="return-confirm" type="button">
+                  Confirm return
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
